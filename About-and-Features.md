@@ -7,6 +7,7 @@ WhatsApp Messenger is a cross-platform mobile messaging app which allows you to 
 
 In addition to basic messaging WhatsApp users can create groups, send each other unlimited images, video and audio media messages.
 
+<a id="about" />
 ## About Yowsup
 Yowsup is a cross platform python library that allows you to do all the previous in your own app. Yowsup allows you to login and use the Whatsapp service and provides you with all capabilities of an official Whatsapp client, allowing you to create a full-fledged custom Whatsapp client.
 
@@ -14,6 +15,7 @@ A solid example of Yowsup's usage is [Wazapp](https://github.com/tgalal/wazapp).
 
 Yowsup also comes with a cross platform command-line frontend called [yowsup-cli](SETME). yowsup-cli allows you to directly jump into connecting and using Whatsapp service directly from command line.
 
+<a id="features" />
 ## Yowsup Features
 ### Flexibility for developers
 Not only Yowsup is cross platform, it also provides you with a DBus interface you can communicate with. This means, you can use Yowsup within the language of your choice.
