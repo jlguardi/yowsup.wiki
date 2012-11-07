@@ -1,9 +1,11 @@
+<a id="started" />
 # Getting Started
+<a id="about" />
 ## About the Library
 Yowsup library is event-driven. You are provided with a set of signals that you can register callbacks to. Yowsup connection manager handles triggering of those callbacks according to data received from Whatsapp server. You are also provided with a set of methods that you can invoke inorder to send different commands to Whatsapp server.
 	
 Because Yowsup reads and parses messages from Server in a separate thread, you need to make sure your application does not exit once you connect. You can achieve that by several means; for example by creating some sort of an event loop to keep your main thread running.
-
+<a id="connect-signals" />
 ## Connecting to signals
 Yowsup has a long list of signals you can register to with callbacks. The signals are emit according to different messages received from Whatsapp. See [full list of signals](#signals)
 
@@ -15,7 +17,7 @@ Example of connecting to auth_success signal after creating a YowsupConnectionMa
     y = YowsupConnectionManager()
     signalsInterface = y.getSignalsInterface()
     y.registerListener("auth_success", onAuthSuccess)
-	
+<a id="invoke-methods" />	
 ## Invoking methods	
 Similar to signals, Yowsup also provides you with a list of methods that allow you to interact with Whatsapp server. To invoke a method, you first get the Methods Interface, and then invoke the associated "call" method. "call" accepts method name as first argument, and a tuple containing arguments to pass to this method. See [full list of methods](#methods)
 
@@ -30,10 +32,12 @@ The above example modified to actually call "auth_login" becomes:
     signalsInterface.registerListener("auth_success", onAuthSuccess)
     methodsInterface.call("auth_login", ("username", "password"))
 
+<a id="auth" />
 ## Authentication flow
 Yowsup implements the latest authentication mechanism supported by Whatsapp 1.2 protocol called WAUTH-1. The "auth_login" method accepts phoneNumber without initial '+' or '00', and password as arguments. The method expects the real password, so any password pre-processing should be done before calling this method. You can also use Yowsup.Tools.utilities.Utilities.getPassword to generate password from a given string (usually IMEI or MAC address).
 Once authentication succeeds, you must call the "ready" method to tell Yowsup to start the reader thread and begin parsing incoming messages. This is to allow you to complete any desired preparation after login, and before parsing incoming messages begins.
 
+<a id="sending" />
 ## Message sending flow
 To send a message in Yowsup, you need the JID of the user you are sending to. The JID identifier is usually is just the phone number with country code, but without initial '+' or '00'. JID domain is "s.whatsapp.net". So an example JID would be:
     123456789@s.whatsapp.net
@@ -54,8 +58,8 @@ Example Code:
 
     methodsInterface.call("message_id", ("identifier@s.whatsapp.net", "Hello World!"))    
 
-
-## Message Reception flow
+<a id="receiving" />
+## Message Receiving flow
 When you receive a message, Yowsup emits the signal "message_received", triggering any registered listeners. One of the listeners MUST however respond by calling "message_ack", passing the jid and messageId to inform the server that the message has been received. Otherwise, the server will keep sending the same message over and over again everytime you login.
 
     methodsInterface.call("message_id", ("identifier@s.whatsapp.net", messageId)
@@ -63,10 +67,12 @@ When you receive a message, Yowsup emits the signal "message_received", triggeri
 ### Offline Messages
 Everytime you login, Whatsapp sends you all messages you received while you were offline
 
+<a id="keepalive" />
 ## Keep Alive
 Whatsapp sends a "ping" every 3 minutes of client being Idle (not sending anything) to ensure that the connection is still alive. You can enable/disable Yowsup from auto responding to these ping requests. However, if you disable it, make sure your client correctly responds to ping requests, otherwise Whatsapp will drop the connection on every ping.
 
 To Listen and respond to pings:
+
     def onPing(pingId):
         methodsInterface.call("pong", (pingId,))
 
