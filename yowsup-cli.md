@@ -1,5 +1,5 @@
  
-yowsup-cli is a command line interface that makes use of the Yowsup library.
+yowsup-cli is a command line frontend that makes use of the Yowsup library.
 It provides you with the options of registration, reading/sending messages, and even engaging in an interactive conversation.
 <a id="usage" />
 Here is a quick glimpse at different options supported by yowsup-cli
