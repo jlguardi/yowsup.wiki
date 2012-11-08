@@ -1,9 +1,9 @@
-
 #wiki-#wiki- Yowsup opened Whatsapp service under platforms!
  * **[About and Features](https://github.com/tgalal/yowsup/wiki/About-and-Features)**
     * [About Yowsup](https://github.com/tgalal/yowsup/wiki/About-and-Features#wiki-about)
     * [Yowsup Features](https://github.com/tgalal/yowsup/wiki/About-and-Features#wiki-features)
  * **[yowsup-cli](https://github.com/tgalal/yowsup/wiki/yowsup-cli)**
+    * [Requirements](https://github.com/tgalal/yowsup/wiki/yowsup-cli#wiki-requirements)
     * [Usage](https://github.com/tgalal/yowsup/wiki/yowsup-cli#wiki-usage)
     * [Login Credentials](https://github.com/tgalal/yowsup/wiki/yowsup-cli#wiki-config)
     * [Registration](https://github.com/tgalal/yowsup/wiki/yowsup-cli#wiki-registration)
