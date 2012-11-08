@@ -1,8 +1,15 @@
  
 yowsup-cli is a command line interface to Yowsup library.
 It provides you with the options of registration, reading/sending messages, and even engaging in an interactive conversation.
+
+<a id="requirements" />
+## Requirements
+ * python 2.6+
+ * [python-dateutil](http://labix.org/python-dateutil)
+ * [argparse](http://code.google.com/p/argparse/) for python < 2.7
+
 <a id="usage" />
-Here is a quick glimpse at different options supported by yowsup-cli
+## Usage
 
 	usage: yowsup-cli [-h] [-l | -s <phone> <message> | -i <phone>] [-w] [-a] [-k]
 		          [-r (sms|voice) | -R code] [-c file] [-p] [-D] [-d] [-v]
