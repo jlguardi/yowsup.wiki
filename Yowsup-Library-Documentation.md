@@ -56,7 +56,7 @@ Example Code:
     signalsInterface.registerListener("receipt_messageSent", onMessageSent)
     signalsInterface.registerListener("receipt_messageDelivered", onMessageDelivered)
 
-    methodsInterface.call("message_id", ("identifier@s.whatsapp.net", "Hello World!"))    
+    methodsInterface.call("message_send", ("identifier@s.whatsapp.net", "Hello World!"))    
 
 <a id="receiving" />
 ## Message Receiving flow
