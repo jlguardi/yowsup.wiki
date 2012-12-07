@@ -7,6 +7,7 @@ It provides you with the options of registration, reading/sending messages, and 
  * python 2.6+
  * [python-dateutil](http://labix.org/python-dateutil)
  * [argparse](http://code.google.com/p/argparse/) for python < 2.7
+ * [libxml2](http://www.xmlsoft.org/python.html) only if using --v1 flag
 
 <a id="usage" />
 ## Usage
