@@ -195,7 +195,7 @@ To tell Yowsup to automatically respond to pings and keep connection alive
 ### Contacts
 	contact_getProfilePicture(str jid)
 	picture_getIds(list jids)
-	### Profile
+### Profile
 	profile_getPicture()
 	profile_setStatus(str status)
 	profile_setPicture(str filePath)
