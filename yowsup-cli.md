@@ -53,10 +53,10 @@ It provides you with the options of registration, reading/sending messages, and 
 
 	Registration options:
 	  -r (sms|voice), --requestcode (sms|voice)
-		                Request the 3 digit registration code from Whatsapp.
+		                Request a registration code from Whatsapp.
 	  -R code, --register code
-		                Register account on Whatsapp using the provided 3
-		                digit code
+		                Register account on Whatsapp using the registration
+		                code you received
 	  -e, --exists      Check if account credentials are valid. WARNING:
                         Whatsapp now changes your password everytime you use
                         this. Make sure you update your config file if the
