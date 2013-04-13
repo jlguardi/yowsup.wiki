@@ -16,7 +16,7 @@ Example of connecting to auth_success signal after creating a YowsupConnectionMa
 
     y = YowsupConnectionManager()
     signalsInterface = y.getSignalsInterface()
-    y.registerListener("auth_success", onAuthSuccess)
+    signalsInterface.registerListener("auth_success", onAuthSuccess)
 <a id="invoke-methods" />	
 ## Invoking methods	
 Similar to signals, Yowsup also provides you with a list of methods that allow you to interact with Whatsapp server. To invoke a method, you first get the Methods Interface, and then invoke the associated "call" method. "call" accepts method name as first argument, and a tuple containing arguments to pass to this method. See [full list of methods](#methods)
