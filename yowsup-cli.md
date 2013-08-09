@@ -75,7 +75,7 @@ It provides you with the options of registration, reading/sending messages, and 
 <a id="config" />
 ## Your Login Credentials
 Whatsapp protocol is basically a modified version of XMPP. It uses JID and password for login. Your JID is the phone number you registered with, which is a combination of your phone number and country code. In older versions of Whatsapp, your password was generated from your phone's IMEI in case of Nokia or Android, or from your phone's Wlan MAC Address in case of iOS. yowsup-cli is able to generate the same exact password used by your phone's Whatsapp client for login, which makes you able to login using yowsup-cli and send and receive messages without affecting your Whatsapp's setup on phone.
-You should save these info in a text file, in the following format:
+You should save these info in a text file at ~/.yowsup/auth, in the following format:
 
     cc=20  #replace with your country code
     phone=123456789  #replace with your phone number
