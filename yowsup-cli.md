@@ -78,7 +78,7 @@ Whatsapp protocol is basically a modified version of XMPP. It uses JID and passw
 You should save these info in a text file, in the following format:
 
     cc=20  #replace with your country code
-    phone=123456789  #replace with your phone number
+    phone=00123456789  #replace with your phone number with two extra leading 00 (zeros). Your number is supposed to be 123456789 really
     id=FF:FF:FF:FF:FF:FF  #IMEI or MAC address for iOS
     password=PASSWORD #your account's real password. If you don't know it just leave it blank until you do.
 
