@@ -93,4 +93,4 @@ The code will then be delivered to your phone number via your preferred method (
 
     yowsup-cli --register 123
 
-Your phone number the one stored in the config file specified by -c ([see how your config file should look like](#config)). If you successfully register, Whatsapp will generate a password for your which will be displayed in the command output. You **MUST MANUALLY** store this password in the same config file your registered with.
+Your phone number is the one stored in the config file specified by -c ([see what your config file should look like](#config)). If you successfully register, Whatsapp will generate a password for your which will be displayed in the command output. You **MUST MANUALLY** store this password in the same config file you'rre registered with.
