@@ -25,6 +25,9 @@ The above example modified to actually call "auth_login" becomes:
 	
     def onAuthSuccess(username):
         print "Logged in with %s" % s
+        # make a call to method ready to be able to receive messages
+        methodsInterface.call("ready")
+
 	
     y = YowsupConnectionManager()
     signalsInterface = y.getSignalsInterface()
