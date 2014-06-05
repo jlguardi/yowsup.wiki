@@ -98,6 +98,7 @@ To tell Yowsup to automatically respond to pings and keep connection alive
 	presence_unavailable(str jid)
 ###Messages
 	message_received(int messageId,str jid,str content,long timestamp,bool receiptRequested)
+	group_messageReceived(int messageId, str jid, str author, str messageContent, long timestamp, bool wantsReceipt, str pushName):
 	pushName(int messageId,str jid,str author,str content,long timestamp,bool receiptRequested, str pushName)
 
 
