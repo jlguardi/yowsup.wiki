@@ -134,7 +134,7 @@ To tell Yowsup to automatically respond to pings and keep connection alive
 	notification_contactProfilePictureUpdated(str jid,long timestamp,int messageId,bool receiptRequested)
 	notification_groupParticipantAdded(str groupJid,str jid,str author,long timestamp,int messageId,bool receiptRequested)
 	notification_groupParticipantRemoved(str groupJid,str jid,str author,long timestamp,int messageId,bool receiptRequested)
-	notification_groupPictureUpdated(str jid,str author,long timestamp,int messageId,bool receiptRequested)
+	notification_groupPictureUpdated(str jid,str author,long timestamp,int messageId,long pictureId,bool receiptRequested)
 
 ### Media 
 	image_received(int messageId,str jid,str preview,str url,int size,bool receiptRequested)
