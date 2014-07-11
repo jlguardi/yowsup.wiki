@@ -111,7 +111,7 @@ To tell Yowsup to automatically respond to pings and keep connection alive
 	group_createSuccess(str jid,str groupJid)
 	group_createFail(int errorCode)
 	group_endSuccess(str jid)
-	group_gotPicture(str jid,str filePath)
+	group_gotPicture(str jid,long pictureId,str filePath)
 	group_infoError(int errorCode)
 	group_gotParticipants(str jid,list jids)
 	group_setPictureSuccess(str jid)
