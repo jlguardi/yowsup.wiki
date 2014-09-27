@@ -13,7 +13,7 @@ Yowsup is a cross platform python library that allows you to do all the previous
 
 A solid example of Yowsup's usage is [Wazapp](https://github.com/tgalal/wazapp).  Wazapp is full featured Whatsapp client that is being used by hundreds of thousands of people around the world. Yowsup is born out of the Wazapp project. Before becoming a separate project, it was only the engine powering Wazapp. Now that it matured enough, it was separated into a separate project, allowing anyone to build their own Whatsapp client on top of it. Having such a popular client as Wazapp, built on Yowsup, helped bring the project into a much advanced, stable and mature level, and ensures its continuous development and maintaince.
 
-Yowsup also comes with a cross platform command-line frontend called [yowsup-cli](SETME). yowsup-cli allows you to directly jump into connecting and using Whatsapp service directly from command line.
+Yowsup also comes with a cross platform command-line frontend called [yowsup-cli](https://github.com/tgalal/yowsup/wiki/yowsup-cli). yowsup-cli allows you to directly jump into connecting and using Whatsapp service directly from command line.
 
 <a id="features" />
 ## Yowsup Features
@@ -23,7 +23,7 @@ Not only Yowsup is cross platform, it also provides you with a DBus interface yo
 ### Flexibility for normal users
 If you are not a developer or want to directly jump into using Yowsup, Yowsup comes with a front-end application (yowsup-cli) that allows you to immediately connect to Whatsapp service to read and send messages.
 If you already have your phone number setup to use Whatsapp on a Nokia, iPhone, or an Android, you can use the same exact number to login without affecting your current Whatsapp setup on phone.
-If you do not have a Whatsapp setup, or are using an unsupported phone, Yowsup allows you to easily register your phone number as well. [Read more]() about yowsup-cli
+If you do not have a Whatsapp setup, or are using an unsupported phone, Yowsup allows you to easily register your phone number as well. Read more about [yowsup-cli](https://github.com/tgalal/yowsup/wiki/yowsup-cli).
 
 ### Up-to-date and Secure
 Yowsup always keeps up with latest changes in Whatsapp protocol. Currently it implements the latest Whatsapp protocol version (1.2), providing encryption of messages.
