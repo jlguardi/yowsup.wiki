@@ -180,16 +180,16 @@ To tell Yowsup to automatically respond to pings and keep connection alive
 	ping()
 	pong(int pingId)
 ### Groups
-	group_getInfo(str jid)
-	# You should put "," after jid. Otherwise python will parse group jid as 30 different variables
+	# You should put "," after single parameters. Otherwise python will parse them as individual chars
+	group_getInfo(str jid,)
 	group_getPicture(str jid,)
-	group_create(str subject)
+	group_create(str subject,)
 	group_addParticipants(str jid,str participants)
 	group_removeParticipants(str jid,str participants)
 	group_setPicture(str jid,str filePath)
-	group_end(str jid)
+	group_end(str jid,)
 	group_setSubject(str jid,str subject)
-	group_getParticipants(str jid)
+	group_getParticipants(str jid,)
 ### Presence
 	presence_sendAvailable()
 	presence_request(str jid)
