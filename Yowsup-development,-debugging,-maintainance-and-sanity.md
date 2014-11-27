@@ -32,7 +32,7 @@ Feel free to send more demos to include in [yowsup-cli](https://github.com/tgala
 ### Debugging
 #### yowsup-cli
 
-yowsup-cli is your friend. Add in the --debug switch and you can see all sent and received stanza data
+[yowsup-cli](https://github.com/tgalal/yowsup/wiki/yowsup-cli-2.0) is your friend. Add in the --debug switch and you can see all sent and received stanza data
 
 #### Deeper debugging
 
