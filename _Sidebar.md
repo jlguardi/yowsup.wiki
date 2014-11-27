@@ -1,4 +1,4 @@
-#wiki-#wiki- Yowsup opened Whatsapp service under platforms!
+Yowsup Legacy Wiki
  * **[About and Features](https://github.com/tgalal/yowsup/wiki/About-and-Features)**
     * [About Yowsup](https://github.com/tgalal/yowsup/wiki/About-and-Features#wiki-about)
     * [Yowsup Features](https://github.com/tgalal/yowsup/wiki/About-and-Features#wiki-features)
