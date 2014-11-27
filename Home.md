@@ -11,11 +11,12 @@ Here is what you need to read to get started with yowsup 2.0 (Or quickly [jump t
 
 #### Installation
  - Requires python2.6+, or python3.0 +
- - Required python packages: python-dateutils
+ - Required python packages: python-dateutil
  - Required python packages for yowsup-cli: argparse
 
 Install using setup.py to pull all python dependencies
 ```
 sudo python setup.py install
 ```
+Because of a bug with python-dateutil package you might get permission error for some dateutil file called requires.txt when use yowsup (see [this bug report](https://bugs.launchpad.net/dateutil/+bug/1243202)) to fix you'll need to chmod 644 that file.
 
