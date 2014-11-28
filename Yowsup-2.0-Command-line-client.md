@@ -8,7 +8,7 @@ For non devs, the tools is also easy to use for quick command line WhatsApp magi
 
 ### Quick start
 
-First you need to registering using yowsup in order to have a valid phone number and password (see [yowsup registration](https://github.com/tgalal/yowsup/wiki/yowsup-cli-2.0#yowsup-cli-registration) )
+First you need to register using yowsup in order to have a valid phone number and password (see [yowsup registration](https://github.com/tgalal/yowsup/wiki/yowsup-cli-2.0#yowsup-cli-registration) )
 
 Then start yowsup cli client by running the following:
 ```
