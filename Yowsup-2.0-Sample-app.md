@@ -2,6 +2,12 @@
 
 As an example for how to integrate Yowsup in your project, we're going to go through the steps for creating an Echo Yowsup client. That is, your yowsup app is running, it receives a message from some contact or group, and it just sends it back.
 
+First make sure you have yowsup in your PYTHONPATH. If you don't know how to do that, just follow [those installation steps](https://github.com/tgalal/yowsup/wiki#installation)
+
+You might as well want to take a quick look on the [Stacks and Layers architecture](https://github.com/tgalal/yowsup/wiki/Yowsup-2.0-Architecture#stacks-and-layers) that yowsup uses.
+
+Now we get started:
+
 ###  File structure
 
  - PROJECT_DIR/run.py
@@ -25,8 +31,8 @@ To send the mssage back we create a TextMessageProtocolEntity object and send it
 
 
 ```python
-from Yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
-from Yowsup.layers                                     import YowLayer
+from yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
+from yowsup.layers                                     import YowLayer
 
 class EchoLayer(YowLayer):
 
@@ -52,8 +58,8 @@ You can simplify your code if you subclass YowInterfaceLayer instead of YowLayer
 Here is the updated layer.py:
 
 ```python
-from Yowsup.layers.interface                           import YowInterfaceLayer, ProtocolEntityCallback
-from Yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
+from yowsup.layers.interface                           import YowInterfaceLayer, ProtocolEntityCallback
+from yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
 
 class EchoLayer(YowInterfaceLayer):
 
@@ -73,9 +79,9 @@ class EchoLayer(YowInterfaceLayer):
 While echo of the above implementations for the EchoLayer is enough to get the Echo client functioning, you will notice everytime you reconnect using Yowsup you will receive the same messages you previously received. This is because you need to send a receipt to WhatsApp including the Id for the received messages. This is what makes double ticks appear in WhatsApp on the sender's phone.
 
 ```python
-from Yowsup.layers.interface                           import YowInterfaceLayer, ProtocolEntityCallback
-from Yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
-from Yowsup.layers.protocol_receipts.protocolentities  import OutgoingReceiptProtocolEntity
+from yowsup.layers.interface                           import YowInterfaceLayer, ProtocolEntityCallback
+from yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
+from yowsup.layers.protocol_receipts.protocolentities  import OutgoingReceiptProtocolEntity
 
 class EchoLayer(YowInterfaceLayer):
 
@@ -100,10 +106,10 @@ When you send a message (in our case echoing back the message), we receive a rec
 And so the final EchoLayer class becomes:
 
 ```python
-from Yowsup.layers.interface                           import YowInterfaceLayer, ProtocolEntityCallback
-from Yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
-from Yowsup.layers.protocol_receipts.protocolentities  import OutgoingReceiptProtocolEntity
-from Yowsup.layers.protocol_acks.protocolentities      import OutgoingAckProtocolEntity
+from yowsup.layers.interface                           import YowInterfaceLayer, ProtocolEntityCallback
+from yowsup.layers.protocol_messages.protocolentities  import TextMessageProtocolEntity
+from yowsup.layers.protocol_receipts.protocolentities  import OutgoingReceiptProtocolEntity
+from yowsup.layers.protocol_acks.protocolentities      import OutgoingAckProtocolEntity
 
 
 
@@ -140,32 +146,33 @@ Here we create the stack and manually including all layers. For description of w
 our EchoLayer is interested only in Authentication (YowAuthenticationrotocolLayer), sending and receiving text messages (YowMessagesProtocolLayer), sending and receiving receipts (YowReceiptProtocolLayer) and sending Acks for receipts (YowAckLayer). If we were interested for example in media message, we would have added YowMediaProtocolLayer.
 
 ```python
-from .layer import EchoLayer
-from Yowsup.layers.auth                        import YowCryptLayer, YowAuthenticatorLayer
-from Yowsup.layers.coder                       import YowCoderLayer
-from Yowsup.layers.network                     import YowNetworkLayer
-from Yowsup.layers.protocol_messages           import YowMessagesProtocolLayer
-from Yowsup.layers.packetregulator             import YowPacketRegulator
-from Yowsup.layers.protocol_receipts           import YowReceiptProtocolLayer
-from Yowsup.layers.protocols_acks              import YowAckProtocolLayer
-from Yowsup.stacks import YowStack
+from layer import EchoLayer
+from yowsup.layers.auth                        import YowCryptLayer, YowAuthenticationProtocolLayer
+from yowsup.layers.coder                       import YowCoderLayer
+from yowsup.layers.network                     import YowNetworkLayer
+from yowsup.layers.protocol_messages           import YowMessagesProtocolLayer
+from yowsup.layers.stanzaregulator             import YowStanzaRegulator
+from yowsup.layers.protocol_receipts           import YowReceiptProtocolLayer
+from yowsup.layers.protocol_acks               import YowAckProtocolLayer
+from yowsup.stacks import YowStack
+from yowsup.common import YowConstants
+from yowsup.layers import YowLayerEvent
 
 
 CREDENTIALS = ("phone", "password") # replace with your phone and password
 
 if __name__==  "__main__":
-    layers =
-        (
-            EchoLayer
-            (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckLayer)
+    layers = (
+            EchoLayer,
+            (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer),
             YowCoderLayer,
             YowCryptLayer,
-            YowPacketRegulator,
+            YowStanzaRegulator,
             YowNetworkLayer
         )
 
     stack = YowStack(layers)
-    stack.setProp(YowAuthenticatorLayer.PROP_CREDENTIALS, CREDENTIALS)         #setting credentials
+    stack.setProp(YowAuthenticationProtocolLayer.PROP_CREDENTIALS, CREDENTIALS)         #setting credentials
     stack.setProp(YowNetworkLayer.PROP_ENDPOINT, YowConstants.ENDPOINTS[0])    #whatsapp server address
     stack.setProp(YowCoderLayer.PROP_DOMAIN, YowConstants.DOMAIN)              
     stack.setProp(YowCoderLayer.PROP_RESOURCE, YowConstants.RESOURCE)          #info about us as WhatsApp client
@@ -181,13 +188,17 @@ if __name__==  "__main__":
 We can simplify this even more by using predefined stacks
 
 ```python
-from .layer import EchoLayer
-from Yowsup.layers.auth                        import YowAuthenticatorLayer
-from Yowsup.layers.protocol_messages           import YowMessagesProtocolLayer
-from Yowsup.layers.packetregulator             import YowPacketRegulator
-from Yowsup.layers.protocol_receipts           import YowReceiptProtocolLayer
-from Yowsup.layers.protocols_acks              import YowAckProtocolLayer
-from Yowsup.stacks import YowStack, YOWSUP_CORE_LAYERS
+from layer import EchoLayer
+from yowsup.layers.auth                        import YowAuthenticationProtocolLayer
+from yowsup.layers.protocol_messages           import YowMessagesProtocolLayer
+from yowsup.layers.protocol_receipts           import YowReceiptProtocolLayer
+from yowsup.layers.protocol_acks               import YowAckProtocolLayer
+from yowsup.layers.network                     import YowNetworkLayer
+from yowsup.layers.coder                       import YowCoderLayer
+from yowsup.stacks import YowStack
+from yowsup.common import YowConstants
+from yowsup.layers import YowLayerEvent
+from yowsup.stacks import YowStack, YOWSUP_CORE_LAYERS
 
 
 CREDENTIALS = ("phone", "password") # replace with your phone and password
@@ -195,12 +206,11 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
         EchoLayer,
-        (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckLayer)
+        (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer)
     ) + YOWSUP_CORE_LAYERS
 
-
     stack = YowStack(layers)
-    stack.setProp(YowAuthenticatorLayer.PROP_CREDENTIALS, CREDENTIALS)         #setting credentials
+    stack.setProp(YowAuthenticationProtocolLayer.PROP_CREDENTIALS, CREDENTIALS)         #setting credentials
     stack.setProp(YowNetworkLayer.PROP_ENDPOINT, YowConstants.ENDPOINTS[0])    #whatsapp server address
     stack.setProp(YowCoderLayer.PROP_DOMAIN, YowConstants.DOMAIN)              
     stack.setProp(YowCoderLayer.PROP_RESOURCE, YowConstants.RESOURCE)          #info about us as WhatsApp client
@@ -208,9 +218,11 @@ if __name__==  "__main__":
     stack.broadcastEvent(YowLayerEvent(YowNetworkLayer.EVENT_STATE_CONNECT))   #sending the connect signal
 
     stack.loop() #this is the program mainloop
-
 ```
 
 Now make sure Yowsup is in your python path and execute
 
 ```python run.py```
+
+Once it outputs "Logged In", send messages from your phone and watch them being echoed back!
+For a fully working example checkout **/yowsup/demos/echoclient**
