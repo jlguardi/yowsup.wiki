@@ -87,6 +87,28 @@ For each type of an XML stanza there should implemented an associated ProtocolEn
 
 A YowInterface layer layer is a layer which expects to receive an instance of ProtocolEntity from below. Subclassing InterfaceLayer will provide you with convenience methods  like 'connect', 'disconnect' and others. An InterfaceLayer is what you usually need to implement to integrate Yowsup in any project.
 
+##### @ProtocolEntityCallback(str)
+
+When you subclass YowInterfaceLayer, you can then make use this decorator
+```python
+@ProtocolEntityCallback("message")
+def onMessage(messageProtocolEntity):
+    ''' do stuff''''
+```
+
+This basically means, whenever your layer receives data (instances of ProtocolEntity), if this object's getTag() method returned "message", the onMessage method will be automatically invoked with this object passed as an argument.
+
+So as "message" is basically the value returned by a protocolEntity.getTag(), those are the other main possible values as well:
+ - message (for both text and media messages)
+ - iq
+ - ib
+ - notification
+ - presence
+ - receipt
+ - ack
+
+Please note that, for you to actually be able to send and receive specific type of data, notification for example, then the associated 'YowNotificationsProtocolLayer' must exist be in your stack.
+
 ### Parallel Layers
 
 Yowsup stack also supports a parallel layers. That is, several layers at the same level in the stack, all getting the same exact data from the layer above and below. In Yowsup, Protocol layers are placed in parallel, so the final stack becomes something similar to this:
