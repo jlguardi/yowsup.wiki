@@ -51,15 +51,15 @@ Now let's analyze the stack in the figure
 
 ##### YowNetworkLayer
 
-Responsible for reading incoming data from the server, and writing data to it. It expects data from YowStazaRegulatorLayer of type 'bytearray'
+Responsible for reading incoming data from the server, and writing data to it. It expects data from YowStanzaRegulatorLayer of type 'bytearray'
 
-##### YowStazaRegulatorLayer
+##### YowStanzaRegulatorLayer
 
 This layer buffers the data it gets from YowNetworkLayer until it get enough bytes to form a stanza. And then it passes to YowCryptLayer bytearray containing bytes representing exactly 1 stanza at a time. For data coming from YowCryptLayer it just passes them through to YowNetworkLayer without any alteration
 
 ##### YowCryptLayer
 
-When YowCryptLayer gets a bytearray from the YowStazaRegulatorLayer, it decrypts it and passes the decrypted values to the upper YowCoderLayer. When it gets data from that YowCoderLayer, it encrypts it before passing it downwards to YowStazaRegulatorLayer
+When YowCryptLayer gets a bytearray from the YowStanzaRegulatorLayer, it decrypts it and passes the decrypted values to the upper YowCoderLayer. When it gets data from that YowCoderLayer, it encrypts it before passing it downwards to YowStanzaRegulatorLayer
 
 
 ##### YowCoderLayer
@@ -116,7 +116,7 @@ Yowsup stack also supports a parallel layers. That is, several layers at the sam
 YowAuthenticatorLayer, YowMessagesProtocolLayer, YowGroupsProtocolLayer, YowReceiptProtocolLayer, YowPresenceProtocolLayer ..etc
 YowCoderLayer
 YowCryptLayer
-YowStazaRegulatorLayer
+YowStanzaRegulatorLayer
 YowNetworklayer
 
 In this scenario, the list of layers at the same level:
