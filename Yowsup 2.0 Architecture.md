@@ -123,4 +123,4 @@ In this scenario, the list of layers at the same level:
 
 ```(YowAuthenticatorLayer, YowMessagesProtocolLayer, YowGroupsProtocolLayer, YowReceiptProtocolLayer, YowPresenceProtocolLayer)```
 
-are all getting the exact data from YowCoderLayer which is an instance of ProtocolTreeNode, and transforming it into an instance of some Subclass of ProtocolEntity. Each layer is responsible for its own set of stanza types and transforming it into some ProtocolEntity. They are all also getting the same ProtocolEntity instance from the layer above and they're responsible for transoforming into a ProtocolTreeNode, the format acceptable by the YowCoderLayer below. Yowsup, Protocol layers are placed in parallel,
+are all getting the exact data from YowCoderLayer which is an instance of ProtocolTreeNode, and transforming it into an instance of some Subclass of ProtocolEntity. Each layer is responsible for its own set of stanza types and transforming it into some ProtocolEntity. They are all also getting the same ProtocolEntity instance from the layer above and they're responsible for transoforming into a ProtocolTreeNode, the format acceptable by the YowCoderLayer below.
