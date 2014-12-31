@@ -1,0 +1,23 @@
+# Axolotl in yowsup
+
+Yowsup now implements end-to-end encryption protocol found in [Textsecure](https://github.com/WhisperSystems/TextSecure/), which WhatsApp has [recently adapted](https://whispersystems.org/blog/whatsapp/) in their Android clients, and slowly coming to other platforms. This was achieved by porting [libaxolotl-android](https://github.com/WhisperSystems/libaxolotl-android) library to python ([python-axolotl](https://github.com/tgalal/python-axolotl)) and integrating it with yowsup.
+
+## How it works in yowsup
+
+Because is of the layer-architecture in yowsup, it was easy to just snap in a new axolotl layer, without any of the other layers knowing/caring about the existence of this feature. 
+
+![axolotl_layer_placement](http://s21.postimg.org/mqmrj5z5j/axolotl_layer.png)
+
+The layer intercepts incoming and outgoing messages, and handles the following:
+
+- Generating prekeys, signed prekey, identity key, registration id, persisting and sending them to WhatsApp if they don't exist
+- Automatically regenerating and sending new keys when we get a notification from WhatsApp to do so
+- Establishing sessions and fetching prekeybundle for a recipient when you send a message to a contact with no session.
+- Transforming outgoing message data from upper layers to the encrypted prewhispermessages/ whispermessages before sending them, depending on current session state.
+- Transforming the incoming encrypted prewhispermessages/whispermessages into plaintext for upper layers to handle normally.
+- Acting as a pass-through layer for recipients who don't support encryption yet.
+
+### Notes:
+
+- Session data is stored in '.yowsup/YOUR_PHONE/axolotl.db' found in your user directory.
+- To completely disable E2E encryption, just don't add axolotl-layer to your stack
