@@ -7,7 +7,7 @@ $ yowsup-cli
 
 Available commands:
 ===================
-demos, registration
+demos, registration, version
 ```
 
 ### yowsup-cli registration
@@ -16,8 +16,7 @@ demos, registration
 $ yowsup-cli registration --help
 
 usage: registration [-h] [-v] [-d] [--help-config] [-c CONFIG] [-m MCC]
-                    [-n MNC] [-p PHONE] [-C CC] [-i ID]
-                    [-r (sms|voice) | -R code | -e]
+                    [-n MNC] [-p PHONE] [-C CC] [-r (sms|voice)] [-R code]
 
 WhatsApp Registration options
 
@@ -39,9 +38,10 @@ Configuration options:
   -n MNC, --mnc MNC     Mobile Network Code. Check your mnc from
                         https://en.wikipedia.org/wiki/Mobile_country_code
   -p PHONE, --phone PHONE
-                        Put phone info here
-  -C CC, --cc CC        Put country code info here
-  -i ID, --id ID        Identity
+                        Your full phone number including the country code you
+                        defined in 'cc', without preceeding '+' or '00'
+  -C CC, --cc CC        Country code. See http://www.ipipi.com/help/telephone-
+                        country-codes.htm. This is now required
 
 Modes:
   -r (sms|voice), --requestcode (sms|voice)
@@ -49,10 +49,7 @@ Modes:
   -R code, --register code
                         Register account on Whatsapp using the code you
                         previously received
-  -e, --exists          Check if account credentials are valid. WARNING:
-                        Whatsapp now changes your password everytime you use
-                        this. Make sure you update your config file if the
-                        output informs about a password change
+
 ```
 
 
@@ -70,8 +67,8 @@ yowsup-cli registration --register 123456 --phone 49XXXXXXXX --cc 49
 ```
 $ yowsup-cli demos --help
 
-usage: demos [-h] [-v] [-d] [--help-config] [-l phone:b64password | -c CONFIG]
-             [-y] [-e]
+usage: demos [-h] [-v] [-d] [--help-config] [-l phone:b64password] [-c CONFIG]
+             [-m] [-y] [-e] [-s phone message]
 
 Run a yowsup demo
 
@@ -89,12 +86,19 @@ Configuration options for demos:
   -c CONFIG, --config CONFIG
                         Path to config file containing authentication info.
                         For more info about config format use --help-config
+  -m, --moxie           Enable experimental support for the new WhatsApp
+                        encryption
 
 Command line interface demo:
   -y, --yowsup          Start the Yowsup command line client
 
 Echo client demo:
   -e, --echo            Start the Yowsup Echo client
+
+Send client demo:
+  -s phone message, --send phone message
+                        Send a message to specified phone number, wait for
+                        server receipt and exit
 ```
 
 Explore the demos yourself ;)
