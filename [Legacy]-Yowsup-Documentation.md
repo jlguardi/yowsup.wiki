@@ -65,7 +65,7 @@ Example Code:
 ## Message Receiving flow
 When you receive a message, Yowsup emits the signal "message_received", triggering any registered listeners. One of the listeners MUST however respond by calling "message_ack", passing the jid and messageId to inform the server that the message has been received. Otherwise, the server will keep sending the same message over and over again everytime you login.
 
-    methodsInterface.call("message_id", ("identifier@s.whatsapp.net", messageId)
+    methodsInterface.call("message_ack", ("identifier@s.whatsapp.net", messageId)
 
 ### Offline Messages
 Everytime you login, Whatsapp sends you all messages you received while you were offline
