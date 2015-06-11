@@ -1,6 +1,6 @@
 ## Yowsup development, maintainance and sanity
 
-Previosuly the project maintainance was a joke. There was no guidelines, roadmaps, unit tests, nothing. This resulted in the piling up of issues in the issue tracker, lots of ignored pull requests and other problems. With the project now getting bigger, more people using it, and in addition to WhatsApp pouring in new features, project maintainance must be taken seriously. 
+Previously the project maintainance was a joke. There was no guidelines, roadmaps, unit tests, nothing. This resulted in the piling up of issues in the issue tracker, lots of ignored pull requests and other problems. With the project now getting bigger, more people using it, and in addition to WhatsApp pouring in new features, project maintainance must be taken seriously. 
 
 
 ### Development cycle
