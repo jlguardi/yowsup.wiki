@@ -49,4 +49,4 @@ Type /help for available commands
 ----------------------------------------------
 [offline]:
 ```
-use the '/L' command for logging in using your the credentials you previously supplied
+use the '/L' command for logging in using the credentials you previously supplied
