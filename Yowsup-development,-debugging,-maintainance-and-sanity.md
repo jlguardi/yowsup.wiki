@@ -36,4 +36,4 @@ Feel free to send more demos to include in [yowsup-cli](https://github.com/tgala
 
 #### Deeper debugging
 
-Because of the layer approach yowsup is architectured, you can throw in a YowLoggerLayer anywhere in your stack ([see stacks and layers](https://github.com/tgalal/yowsup/wiki/Yowsup-2.0-Architecture#stacks-and-layers)). If you want to check the bytes received from the network layer, put a YowLoggerLayer on top of it. If you want to see sent and received stanza bytes before and after encryption, throw one below YowCryptLayer and one above of it. Simple.
+Because of the layer approach yowsup is architectured, you can throw in a YowLoggerLayer anywhere in your stack ([see stacks and layers](https://github.com/tgalal/yowsup/wiki/Architecture#stacks-and-layers)). If you want to check the bytes received from the network layer, put a YowLoggerLayer on top of it. If you want to see sent and received stanza bytes before and after encryption, throw one below YowCryptLayer and one above of it. Simple.
