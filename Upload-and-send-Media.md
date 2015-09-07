@@ -11,7 +11,7 @@ You can send Image, Video, Audio to your WhatsApp contacts (at the moment yowsup
 
 First step is request a URL to upload the media to. To do so you need to send an Iq message to WhatsApp  via **RequestUploadIqProtocolEntity**. 
 
-You need pass at least for its constructor the mediaType (image in this case), and filePath, and the rest of data will be detected. The response will be a **ResultRequestUploadIqProtocolEntity** ([see here how to listen for the response](https://github.com/tgalal/yowsup/wiki/Yowsup-2:-Sending-Iq-messages)) and then you can get the url from it and upload the media to that url.
+You need pass at least for its constructor the mediaType (image in this case), and filePath, and the rest of data will be detected. The response will be a **ResultRequestUploadIqProtocolEntity** ([see here how to listen for the response](https://github.com/tgalal/yowsup/wiki/Sending-Iq-messages)) and then you can get the url from it and upload the media to that url.
 
 Note that if it's a duplicate upload (same media to same contact), WhatsApp recognized it and informs us about it. Use resultRequestUploadIqProtocolEntity.isDuplicate() to determine that. In that case, you can skip step 2 (upload step) and jump to Sending the media to contact.
 
