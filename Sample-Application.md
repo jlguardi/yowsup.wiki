@@ -4,7 +4,7 @@ As an example for how to integrate Yowsup in your project, we're going to go thr
 
 First make sure you have yowsup in your PYTHONPATH. If you don't know how to do that, just follow [those installation steps](https://github.com/tgalal/yowsup/wiki#installation)
 
-You might as well want to take a quick look on the [Stacks and Layers architecture](https://github.com/tgalal/yowsup/wiki/Yowsup-2.0-Architecture#stacks-and-layers) that yowsup uses.
+You might as well want to take a quick look on the [Stacks and Layers architecture](https://github.com/tgalal/yowsup/wiki/Architecture#stacks-and-layers) that yowsup uses.
 
 Now we get started:
 
@@ -142,7 +142,7 @@ This is the code that will initialize the stack with the new EchoLayer on top.
 
 #### run.py I
 
-Here we create the stack and manually including all layers. For description of what each layer does, see [layers description](https://github.com/tgalal/yowsup/wiki/Yowsup-2.0-Architecture#yownetworklayer). For the protocol layers,
+Here we create the stack and manually including all layers. For description of what each layer does, see [layers description](https://github.com/tgalal/yowsup/wiki/Architecture#yownetworklayer). For the protocol layers,
 our EchoLayer is interested only in Authentication (YowAuthenticationrotocolLayer), sending and receiving text messages (YowMessagesProtocolLayer), sending and receiving receipts (YowReceiptProtocolLayer) and sending Acks for receipts (YowAckLayer). If we were interested for example in media message, we would have added YowMediaProtocolLayer.
 
 ```python
