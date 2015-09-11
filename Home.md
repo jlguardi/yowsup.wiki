@@ -6,7 +6,7 @@ Yowsup is a python library that enables you built application which use WhatsApp
 Here is what you need to read to get started with yowsup 2.0 (Or quickly [jump to installation](#Installation)) :
 
  * **[The new architecture](https://github.com/tgalal/yowsup/wiki/Architecture)**
- * **[Create a sample app](https://github.com/tgalal/yowsup/wiki/Sample-app)**
+ * **[Create a sample app](https://github.com/tgalal/yowsup/wiki/Sample-Application)**
  * **[yowsup-cli 2.0](https://github.com/tgalal/yowsup/wiki/yowsup-cli-2.0)**
 
 #### Installation
