@@ -1,21 +1,10 @@
-## Yowsup development, maintainance and sanity
+## Yowsup development, maintenance and sanity
 
-Previously the project maintainance was a joke. There was no guidelines, roadmaps, unit tests, nothing. This resulted in the piling up of issues in the issue tracker, lots of ignored pull requests and other problems. With the project now getting bigger, more people using it, and in addition to WhatsApp pouring in new features, project maintainance must be taken seriously. 
-
-
-### Development cycle
-
-There is going to be a version update at least once every 2 weeks. If you send any patches/ pull requests which are tested and working before Saturday on the second week, I guarantee it being in master and the new release the following Monday.
-
-### Patches/ Pull requests
-
-If there is one thing I regret, it's not being so responsive with developers sending in patches or pull requests. This is changing now. If you send in a patch, you will get a feedback from me within at most 48 hours.
-
+Previously the project maintenance was a joke. There was no guidelines, roadmaps, unit tests, nothing. This resulted in the piling up of issues in the issue tracker, lots of ignored pull requests and other problems. With the project now getting bigger, more people using it, and in addition to WhatsApp pouring in new features, project maintenance must be taken seriously. 
 
 ### Unit tests
 
 Yowsup now has unit tests. I'd appreciate it very much if you sends tests along with your code. If not, then please bare in mind it will take me time to implement those tests, which in turn delays merging in your code.
-
 
 ### Demos
 
