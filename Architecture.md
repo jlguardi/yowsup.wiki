@@ -5,7 +5,7 @@
 ![alt core_stack](http://imageshack.com/a/img661/7022/oAur1d.png)
 
 
-A running Yowsup app is a stack of several layers. The previous figure is a breakdown of core Yowsup Stack. A layers is a bidirectional channel that usually transforms the data passing through it before passing it to underlying or the above layer.
+A running Yowsup app is a stack of several layers. The previous figure is a breakdown of core Yowsup Stack. A layer is a bidirectional channel that usually transforms the data passing through it before passing it to underlying or the above layer.
 Before analyzing the above stack, here is a few things you should get introduced to first:
 
 ##### YowLayer
