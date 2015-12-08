@@ -147,6 +147,7 @@ our EchoLayer is interested only in Authentication (YowAuthenticationrotocolLaye
 
 ```python
 from layer import EchoLayer
+from yowsup.layers                             import YowParallelLayer
 from yowsup.layers.auth                        import YowCryptLayer, YowAuthenticationProtocolLayer
 from yowsup.layers.coder                       import YowCoderLayer
 from yowsup.layers.network                     import YowNetworkLayer
@@ -166,7 +167,7 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
             EchoLayer,
-            (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer),
+            YowParallelLayer(YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer),
             YowCoderLayer,
             YowCryptLayer,
             YowStanzaRegulator,
@@ -191,6 +192,7 @@ We can simplify this even more by using predefined stacks
 
 ```python
 from layer import EchoLayer
+from yowsup.layers                             import YowParallelLayer
 from yowsup.layers.auth                        import YowAuthenticationProtocolLayer
 from yowsup.layers.protocol_messages           import YowMessagesProtocolLayer
 from yowsup.layers.protocol_receipts           import YowReceiptProtocolLayer
@@ -209,7 +211,7 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
         EchoLayer,
-        (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer)
+        YowParallelLayer(YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer)
     ) + YOWSUP_CORE_LAYERS
 
     stack = YowStack(layers)
