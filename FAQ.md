@@ -7,7 +7,7 @@ Make sure to include `YowIqProtocolLayer` in your stack, this layer handles the 
     # *snip*
     layers = (
       YourLayer,
-      (YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowIqProtocolLayer, YowReceiptProtocolLayer,   YowAckProtocolLayer),
+      YowParallelLayer(YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowIqProtocolLayer, YowReceiptProtocolLayer,   YowAckProtocolLayer),
       ) + YOWSUP_CORE_LAYERS
     # *snip*
     stack = YowStack(layers)
