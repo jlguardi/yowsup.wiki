@@ -167,7 +167,7 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
             EchoLayer,
-            YowParallelLayer(YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer),
+            YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer]),
             YowCoderLayer,
             YowCryptLayer,
             YowStanzaRegulator,
@@ -211,7 +211,7 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
         EchoLayer,
-        YowParallelLayer(YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer)
+        YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer])
     ) + YOWSUP_CORE_LAYERS
 
     stack = YowStack(layers)
