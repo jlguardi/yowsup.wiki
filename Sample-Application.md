@@ -158,6 +158,7 @@ from yowsup.layers.protocol_acks               import YowAckProtocolLayer
 from yowsup.stacks import YowStack
 from yowsup.common import YowConstants
 from yowsup.layers import YowLayerEvent
+from yowsup.layers.axolotl                     import YowAxolotlLayer
 from yowsup import env
 
 
@@ -168,6 +169,7 @@ if __name__==  "__main__":
     layers = (
             EchoLayer,
             YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer]),
+            YowAxolotlLayer,
             YowCoderLayer,
             YowCryptLayer,
             YowStanzaRegulator,
@@ -203,6 +205,7 @@ from yowsup.stacks import YowStack
 from yowsup.common import YowConstants
 from yowsup.layers import YowLayerEvent
 from yowsup.stacks import YowStack, YOWSUP_CORE_LAYERS
+from yowsup.layers.axolotl                     import YowAxolotlLayer
 from yowsup import env
 
 
@@ -211,7 +214,7 @@ CREDENTIALS = ("phone", "password") # replace with your phone and password
 if __name__==  "__main__":
     layers = (
         EchoLayer,
-        YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer])
+        YowParallelLayer([YowAuthenticationProtocolLayer, YowMessagesProtocolLayer, YowReceiptProtocolLayer, YowAckProtocolLayer]),YowAxolotlLayer
     ) + YOWSUP_CORE_LAYERS
 
     stack = YowStack(layers)
