@@ -1,1 +1,1 @@
-Checkout [yowsuphttpinterface](https://github.com/johntheknife/yowsuphttpinterface) to connect to use telegram bot's python API with your whatsapp account.
+Checkout [yowsuphttpinterface](https://github.com/johntheknife/yowsuphttpinterface) to use [telegram bot's python API](https://core.telegram.org/bots/api) with your whatsapp account.
