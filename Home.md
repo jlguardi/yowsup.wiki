@@ -8,11 +8,11 @@ Env uses Android 2.12.440 so ,we have some protocol changes that we need to adap
 
 1. Encrypted Media receive:
  1. Images -> done
- 1. Video -> not exists, so done!
- 1. Audio -> pending WIP
- 1. Location -> pending WIP
- 1. Vcard -> pending WIP
- 1. Documents -> pending
+ 1. Video -> not encrypted so done!
+ 1. Audio -> not encrypted so done!
+ 1. Location -> done
+ 1. Vcard -> done
+ 1. Url -> encryption done but missing media layer
+ 1. Documents -> encryption done but missing media layer
 1. Encrypted media send -> pending
 1. Encrypted group text (send and recieve) -> pending
-
