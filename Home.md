@@ -4,7 +4,7 @@ This is a temporal fork of tgalal/yowsup while @tgalal cames back to integrate a
 Oficial documentation is available in @tgalal/yowsup but minor changes that we will report here. 
 
 # Current state:
-Env uses Android 2.12.440 so ,we have some protocol changes that we need to adapt:
+Env uses Android 2.12.440 so ,we have some protocol changes that we need to adapt. The most advanced branch is develop:
 
 1. Encrypted Media receive:
  1. Images -> done
@@ -14,5 +14,6 @@ Env uses Android 2.12.440 so ,we have some protocol changes that we need to adap
  1. Vcard -> done
  1. Url -> encryption done but missing media layer
  1. Documents -> encryption done but missing media layer
-1. Encrypted media send -> pending
-1. Encrypted group text (send and recieve) -> pending
+1. Encrypted media send -> done
+1. Encrypted group text/media recieve -> done
+1. Encrypted group text/media send -> missing but disabled, so you can send unencrypted messages
