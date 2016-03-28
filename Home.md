@@ -4,7 +4,7 @@ This is a temporal fork of tgalal/yowsup while @tgalal cames back to integrate a
 Oficial documentation is available in @tgalal/yowsup but minor changes that we will report here. 
 
 # Current state:
-Env uses Android 2.12.440 so ,we have some protocol changes that we need to adapt. The most advanced branch is develop:
+Env uses Android 2.12.440 so ,we have some protocol changes that we need to adapt. The most advanced branch is master now:
 
 1. Encrypted Media receive:
  1. Images -> done
