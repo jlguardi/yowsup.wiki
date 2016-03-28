@@ -12,8 +12,8 @@ Env uses Android 2.12.440 so ,we have some protocol changes that we need to adap
  1. Audio -> not encrypted so done!
  1. Location -> done
  1. Vcard -> done
- 1. Url -> encryption done but missing media layer
- 1. Documents -> encryption done but missing media layer
+ 1. Url -> done
+ 1. Documents -> done
 1. Encrypted media send -> done
 1. Encrypted group text/media recieve -> done
-1. Encrypted group text/media send -> missing but disabled, so you can send unencrypted messages
+1. Encrypted group text/media send -> missing but disabled, so it sends unencrypted messages automaticaly
