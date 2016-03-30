@@ -8,8 +8,8 @@ Env uses Android 2.12.440 so ,we have some protocol changes that we need to adap
 
 1. Encrypted Media receive:
  1. Images -> done
- 1. Video -> not encrypted so done!
- 1. Audio -> not encrypted so done!
+ 1. Video -> pending
+ 1. Audio -> pending
  1. Location -> done
  1. Vcard -> done
  1. Url -> done
